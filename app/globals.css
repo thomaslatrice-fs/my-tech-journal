@@ -75,6 +75,26 @@ nav a {
   color: #6e6e73;
 }
 
+.ideas {
+  background: linear-gradient(135deg, #0a84ff, #5ac8fa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.code {
+  background: linear-gradient(135deg, #30d158, #32d74b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.progress {
+  background: linear-gradient(135deg, #ff9f0a, #ff375f);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
 /* Posts */
 
 .posts-grid {
@@ -166,6 +186,38 @@ nav a {
   color: #424245;
 }
 
+.post-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.post-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 5px;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+
+.post-card:hover::before {
+  transform: scaleX(1);
+}
+
+.post-card.blue::before {
+  background: linear-gradient(90deg, #0a84ff, #5ac8fa);
+}
+
+.post-card.green::before {
+  background: linear-gradient(90deg, #30d158, #32d74b);
+}
+
+.post-card.orange::before {
+  background: linear-gradient(90deg, #ff9f0a, #ff375f);
+}
 /* Footer */
 
 footer {

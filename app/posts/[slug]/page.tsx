@@ -18,19 +18,31 @@ export default async function PostPage({
   const post = await getPostData(slug);
 
   return (
-    <main>
-      <Link href="/">← Back to All Posts</Link>
+    <>
+      <header>
+        <nav>
+          <strong>Tech Journal</strong>
+          <Link href="/">Home</Link>
+        </nav>
+      </header>
 
-      <article>
-        <h1>{post.title}</h1>
-        <p>{post.date}</p>
+      <main className="post-page">
+        <Link className="back-link" href="/">
+          ← Back to all posts
+        </Link>
 
-        <div
-          dangerouslySetInnerHTML={{
-            __html: post.contentHtml,
-          }}
-        />
-      </article>
-    </main>
+        <article>
+          <p className="post-date">{post.date}</p>
+
+          <h1>{post.title}</h1>
+
+          <div
+            dangerouslySetInnerHTML={{
+              __html: post.contentHtml,
+            }}
+          />
+        </article>
+      </main>
+    </>
   );
 }

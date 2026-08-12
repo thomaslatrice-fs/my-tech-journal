@@ -5,18 +5,49 @@ export default function Home() {
   const posts = getSortedPostsData();
 
   return (
-    <main>
-      <h1>My Tech Journal</h1>
-      <p>Thoughts and lessons from my web development studies.</p>
+    <>
+      <header>
+        <nav>
+          <strong>Latrice's Tech Journal</strong>
+          <Link href="/">Home</Link>
+        </nav>
+      </header>
 
-      {posts.map((post) => (
-        <article key={post.slug}>
-          <h2>{post.title}</h2>
-          <p>{post.date}</p>
+      <main>
+        <section className="hero">
+          <h1>
+            <span className="ideas">Ideas.</span>{" "}
+            <span className="code">Code.</span>{" "}
+            <span className="progress">Progress.</span>
+          </h1>
+          <p>
+            A journal documenting what I am learning, building, and discovering
+            throughout my journey in web development.
+          </p>
+        </section>
 
-          <Link href={`/posts/${post.slug}`}>Read More</Link>
-        </article>
-      ))}
-    </main>
+        <section className="posts-grid">
+          {posts.map((post, index) => {
+            const colorClass =
+              index === 0 ? "blue" : index === 1 ? "green" : "orange";
+
+            return (
+              <article className={`post-card ${colorClass}`} key={post.slug}>
+                <div>
+                  <p className="post-date">{post.date}</p>
+                  <h2>{post.title}</h2>
+                </div>
+
+                <Link className="read-more" href={`/posts/${post.slug}`}>
+                  Read article →
+                </Link>
+              </article>
+            );
+          })}
+        </section>
+
+        <footer>© 2026 Tech Journal · Built with Next.js</footer>
+      </main>
+    </>
   );
 }
